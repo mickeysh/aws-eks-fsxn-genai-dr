@@ -1,0 +1,18 @@
+apiVersion: protect.trident.netapp.io/v1
+kind: AppMirrorRelationship
+metadata:
+  name: genai-mirror-relationship
+  namespace: genai
+spec:
+  desiredState: Established
+  destinationAppVaultRef: eks-protect-vault
+  namespaceMapping:
+    - destination: genai
+      source: genai
+  recurrenceRule: |-
+    DTSTART:20250101T000200Z
+    RRULE:FREQ=MINUTELY;INTERVAL=5
+  sourceAppVaultRef: eks-protect-vault
+  sourceApplicationName: genai-app
+  sourceApplicationUID: 36f57b7f-fd0f-4f54-9065-7e487b00e6ad
+  storageClassName: trident-csi-nas

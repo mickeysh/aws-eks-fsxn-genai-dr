@@ -1,0 +1,12 @@
+apiVersion: protect.trident.netapp.io/v1
+kind: Application
+metadata:
+  name: genai-app
+  namespace: genai
+spec:
+  includedNamespaces:
+    - namespace:  genai
+  resourceFilter:
+    resourceSelectionCriteria: "Exclude"
+    resourceMatchers:
+      - kind: TargetGroupBinding

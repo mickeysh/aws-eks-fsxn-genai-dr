@@ -1,0 +1,13 @@
+apiVersion: protect.trident.netapp.io/v1
+kind: Schedule
+metadata:
+  name: snapmirror-schedule
+  namespace: genai
+spec:
+  appVaultRef: eks-protect-vault
+  applicationRef: genai-app
+  backupRetention: "0"
+  snapshotRetention: "5"
+  enabled: true
+  granularity: Hourly
+  minute: "20"

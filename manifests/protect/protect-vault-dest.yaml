@@ -1,0 +1,15 @@
+apiVersion: protect.trident.netapp.io/v1
+kind: AppVault
+metadata:
+  name: eks-protect-vault-dest
+  namespace: trident-protect
+spec:
+  providerType: AWS
+  providerConfig:
+    s3:
+      bucketName: eks-genai-protect-workshop-dest
+      endpoint: s3.us-west-2.amazonaws.com
+      useIAM: true
+
+
+
